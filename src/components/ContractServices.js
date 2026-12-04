@@ -10,9 +10,10 @@ import React from 'react'
 // From timing legacy and rebuilt LEXIS opening the same ten large records (TEST, November 2026):
 // largest record 10.43 s to 0.78 s; median per-record reduction 66%; rebuilt opens 0.56-1.16 s.
 // Fee recalculation on the largest PROD permit: 97 s or more to 6-7 s (bcgov/nr-lexis#402, December 2026).
+// Adding lines to a permit recalculates fees once per save instead of once per line (bcgov/nr-lexis#401).
 const speedHighlights = [
     { icon: FaTachometerAlt, headline: 'Up to 13× faster page loads', description: 'The largest records now load in under a second instead of more than ten, and large records across the core pages load in about a third of the time.' },
-    { icon: FaLayerGroup, headline: 'Scales with data volume', description: 'Load times no longer climb as records grow: pages stay at about a second or less, from a dozen linked items to more than 80.' },
+    { icon: FaLayerGroup, headline: 'Scales with data volume', description: 'Pages stay at about a second or less as records grow, from a dozen linked items to more than 80. Adding lines to a permit now runs one fee calculation per save, not one per line.' },
     { icon: FaCalculator, headline: 'Up to 15× faster fee calculation', description: 'Recalculating fees on the largest permits took over 90 seconds. Replacing a row-by-row stored procedure with one set-based query and batched writes brought it under 7 seconds.' },
 ]
 
